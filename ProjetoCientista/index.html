@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+    <title>SmartFound - Sistema Inteligente de Achados e Perdidos</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Chart.js para gráficos -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    
+    <!-- Biblioteca para gerar QR Code -->
+    <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">
+
+        <i class="fa-solid fa-magnifying-glass"></i>
+
+        <h1>SmartFound</h1>
+
+    </div>
+
+    <nav>
+
+        <a href="#">Início</a>
+        <a href="#mural">Objetos</a>
+        <a href="#dashboard">Dashboard</a>
+        <a href="#ia">IA</a>
+        <a href="#contato">Contato</a>
+        <a href="assistente.html" class="nav-ia">
+            <i class="fa-solid fa-robot"></i> Sofia IA
+        </a>
+
+    </nav>
+
+</header>
+
+
+<!-- HERO -->
+
+<section class="hero">
+
+    <div class="hero-text">
+
+        <span class="tag">
+            🤖 Inteligência Artificial para o Bem Comum
+        </span>
+
+        <h2>
+            Sistema Inteligente de Achados e Perdidos
+        </h2>
+
+        <p>
+            O SmartFound usa Inteligência Artificial para identificar possíveis correspondências entre objetos perdidos e encontrados. Cadastre, compartilhe e ajude pessoas a reencontrarem seus pertences!
+        </p>
+
+        <div class="buttons">
+
+            <button id="btnPerdido">
+
+                <i class="fa-solid fa-box"></i>
+                Perdi um Objeto
+
+            </button>
+
+            <button id="btnEncontrado" class="secondary">
+
+                <i class="fa-solid fa-search"></i>
+                Encontrei um Objeto
+
+            </button>
+
+        </div>
+
+    </div>
+
+    <div class="hero-image">
+
+        <img src="https://cdn-icons-png.flaticon.com/512/4712/4712109.png">
+
+    </div>
+
+</section>
+
+
+<!-- OBJETO PERDIDO -->
+
+<section class="tela" id="telaPerdido">
+
+    <h2>📦 Registrar Objeto Perdido</h2>
+
+    <form id="formPerdido">
+
+        <input type="text" id="nomeObjeto" placeholder="Nome do objeto" required>
+
+        <input type="text" id="corObjeto" placeholder="Cor do objeto" required>
+
+        <input type="text" id="localObjeto" placeholder="Local perdido" required>
+
+        <textarea id="descricaoObjeto" placeholder="Descrição detalhada do objeto"></textarea>
+
+        <input type="datetime-local" id="dataObjeto" required>
+
+        <label class="upload">
+
+            <i class="fa-solid fa-image"></i>
+
+            Adicionar foto
+
+            <input type="file" id="imagemObjeto" accept="image/*" hidden>
+
+        </label>
+
+        <button type="submit">
+            Cadastrar Objeto
+        </button>
+
+    </form>
+
+</section>
+
+
+<!-- OBJETO ENCONTRADO -->
+
+<section class="tela" id="telaEncontrado">
+
+    <h2>🔍 Registrar Objeto Encontrado</h2>
+
+    <form id="formEncontrado">
+
+        <input type="text" id="nomeEncontrado" placeholder="Nome do objeto" required>
+
+        <input type="text" id="corEncontrado" placeholder="Cor do objeto" required>
+
+        <input type="text" id="localEncontrado" placeholder="Local encontrado" required>
+
+        <textarea id="descricaoEncontrado" placeholder="Descrição detalhada do objeto"></textarea>
+
+        <input type="datetime-local" id="dataEncontrado" required>
+
+        <label class="upload">
+
+            <i class="fa-solid fa-image"></i>
+
+            Adicionar foto
+
+            <input type="file" id="imagemEncontrado" accept="image/*" hidden>
+
+        </label>
+
+        <button type="submit">
+            Registrar Objeto
+        </button>
+
+    </form>
+
+</section>
+
+
+<!-- DASHBOARD -->
+
+<section class="dashboard" id="dashboard">
+
+    <h2>📊 Dashboard Inteligente</h2>
+
+    <div class="stats">
+
+        <div class="stat-card">
+
+            <h3 id="totalObjetos">0</h3>
+
+            <p>Total de Objetos</p>
+
+        </div>
+
+        <div class="stat-card">
+
+            <h3 id="totalPerdidos">0</h3>
+
+            <p>Objetos Perdidos</p>
+
+        </div>
+
+        <div class="stat-card">
+
+            <h3 id="totalEncontrados">0</h3>
+
+            <p>Objetos Encontrados</p>
+
+        </div>
+
+    </div>
+    
+    <!-- Container para os gráficos -->
+    <div class="graficos-container">
+        <canvas id="graficoCompatibilidades" width="400" height="200"></canvas>
+    </div>
+
+    <!-- Botões de Exportação -->
+    <div class="export-buttons">
+        <button id="btnExportarPDF" class="btn-export pdf">
+            <i class="fa-solid fa-file-pdf"></i> Exportar PDF
+        </button>
+        <button id="btnExportarExcel" class="btn-export excel">
+            <i class="fa-solid fa-file-excel"></i> Exportar Excel
+        </button>
+    </div>
+
+</section>
+
+
+<!-- IA -->
+
+<section class="ia-section" id="ia">
+
+    <h2>🤖 Inteligência Artificial</h2>
+
+    <div class="ia-box">
+
+        <i class="fa-solid fa-robot"></i>
+
+        <p id="mensagemIA">
+            A IA analisará automaticamente os objetos cadastrados.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- MURAL -->
+
+<section class="mural" id="mural">
+
+    <h2>📋 Objetos Cadastrados</h2>
+
+    <!-- Barra de Busca e Filtros -->
+    <div class="filtros-container">
+        <div class="search-box">
+            <i class="fa-solid fa-search"></i>
+            <input type="text" id="buscaInput" placeholder="Buscar por nome, local ou descrição...">
+        </div>
+        
+        <div class="filtros">
+            <select id="filtroTipo">
+                <option value="todos">📌 Todos os tipos</option>
+                <option value="Perdido">🔴 Apenas Perdidos</option>
+                <option value="Encontrado">🟢 Apenas Encontrados</option>
+            </select>
+            
+            <select id="filtroCor">
+                <option value="">🎨 Todas as cores</option>
+                <option value="preto">Preto</option>
+                <option value="branco">Branco</option>
+                <option value="azul">Azul</option>
+                <option value="vermelho">Vermelho</option>
+                <option value="verde">Verde</option>
+                <option value="amarelo">Amarelo</option>
+                <option value="rosa">Rosa</option>
+                <option value="cinza">Cinza</option>
+                <option value="marrom">Marrom</option>
+                <option value="laranja">Laranja</option>
+                <option value="roxo">Roxo</option>
+            </select>
+            
+            <button id="limparFiltros" class="btn-limpar">
+                <i class="fa-solid fa-eraser"></i> Limpar
+            </button>
+        </div>
+    </div>
+
+    <div class="lista-objetos" id="listaObjetos"></div>
+
+</section>
+
+
+<!-- CONTATO -->
+
+<section class="contato" id="contato">
+
+    <h2>📞 Entre em Contato</h2>
+
+    <form id="formContato">
+
+        <input type="text" id="contatoNome" placeholder="Seu nome" required>
+
+        <input type="email" id="contatoEmail" placeholder="Seu e-mail" required>
+
+        <textarea id="contatoMensagem" placeholder="Digite sua mensagem" required></textarea>
+
+        <button type="submit">
+            <i class="fa-solid fa-paper-plane"></i> Enviar Mensagem
+        </button>
+
+    </form>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <p>
+        SmartFound © 2026 • Sistema Inteligente de Achados e Perdidos
+    </p>
+    <p style="font-size: 12px; margin-top: 10px;">
+        <i class="fa-solid fa-robot"></i> IA Avançada | 
+        <i class="fa-solid fa-qrcode"></i> QR Code | 
+        <i class="fa-solid fa-chart-line"></i> Estatísticas em Tempo Real
+    </p>
+
+</footer>
+
+<!-- Botão Modo Escuro/Claro -->
+<button class="theme-toggle" id="themeToggle">
+    <i class="fa-solid fa-moon"></i>
+</button>
+
+<script src="script.js"></script>
+<script src="chatbot.js"></script>
+
+</body>
+</html>
